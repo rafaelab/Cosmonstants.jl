@@ -37,7 +37,15 @@ end
 
 
 # ----------------------------------------------------------------------------------------------- #
-# 
+#
+@doc """
+Helper function (unexported) returning the reference key (e.g. `"PDG2025"`) of the PDG edition loaded by `Corpuscles.jl`.
+"""
+pdgReferenceKey() = "PDG" * string(Corpuscles._default_year)
+
+
+# ----------------------------------------------------------------------------------------------- #
+#
 @doc """
 Macro to conveniently create objects like in `PhysicalConstants.jl` from particle masses contained in `Corpuscles.jl`.
 
@@ -47,8 +55,7 @@ Macro to conveniently create objects like in `PhysicalConstants.jl` from particl
 . `symbol`: short alias for the corresponding quantity (must be explicitly imported)
 . `info`: string containing the details of the quantity.
 
-# To do
-. automatically retrieve PDG year (`Corpuscles._default_year`).
+The reference is the PDG edition used by `Corpuscles.jl` (see `pdgReferenceKey`).
 """
 macro createConstantsForMasses(particle, name, symbol, info)
 	return quote
@@ -65,7 +72,7 @@ macro createConstantsForMasses(particle, name, symbol, info)
 				u"kg",
 				_Δm,
 				convert(BigFloat, _Δm),
-				"PDG 2022 (from Corpuscles.jl)"
+				$(pdgReferenceKey())
 			)
 
 			const $symbol = $name

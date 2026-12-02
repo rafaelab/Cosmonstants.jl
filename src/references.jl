@@ -27,11 +27,25 @@ const _refPDG2022 =
 	"  \"Review of Particle Physics\" \n " *
 	"  Particle Data Group (R. L. Workman et al.) \n" *
 	"  Progress of Theoretical and Experimental Physics 2022 (2022) 083C01 \n " *
-	"  http://doi.org/10.1093/ptep/ptac09 \n "
+	"  http://doi.org/10.1093/ptep/ptac097 \n "
 
-const _refIAU1976 = 
+const _refPDG2024 =
+	"+ PDG2024 \n" *
+	"  \"Review of Particle Physics\" \n " *
+	"  Particle Data Group (S. Navas et al.) \n" *
+	"  Physical Review D 110 (2024) 030001 \n " *
+	"  http://doi.org/10.1103/PhysRevD.110.030001 \n "
+
+const _refPDG2025 =
+	"+ PDG2025 \n" *
+	"  \"Review of Particle Physics\" (2025 update) \n " *
+	"  Particle Data Group (S. Navas et al.) \n" *
+	"  Physical Review D 110 (2024) 030001 and 2025 update \n " *
+	"  http://doi.org/10.1103/PhysRevD.110.030001 \n "
+
+const _refIAU1976 =
 	"+ IAU1976 \n" *
-	"  \"Recommendations [to the XVIth General Assembly, Grenoble, France, 1976]\" \n"
+	"  \"Recommendations [to the XVIth General Assembly, Grenoble, France, 1976]\" \n" *
 	"  IAU Commission 4 (Ephemerides)\n" *
 	"  https://www.iau.org/static/resolutions/IAU1976_French.pdf"
 
@@ -64,6 +78,8 @@ const referencesDict = Dict(
 	"CODATA2022" => _refCODATA2022,
 	"CODATA2018" => _refCODATA2018,
 	"PDG2022" => _refPDG2022,
+	"PDG2024" => _refPDG2024,
+	"PDG2025" => _refPDG2025,
 	"IAU1976" => _refIAU1976,
 	"IAU2009" => _refIAU2009,
 	"IAU2015" => _refIAU2015,

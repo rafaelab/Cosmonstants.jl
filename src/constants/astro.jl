@@ -1,65 +1,109 @@
 # ----------------------------------------------------------------------------------------------- #
-# 
+#
 # The definitions below are defined as *units* in UnitfulAstro.jl, but are also defined as constants here for convenience.
 
-@constant(SolarMass,
-	M☉,
-	"mass of the Sun",
-	1.98847e30,
-	BigFloat(1.98847e30),
-	u"kg",
-	0.00007e30,
-	BigFloat(0.00007e30),
-	"IAU1976"
-)
 
-@constant(EarthMass,
-	M🜨,
-	"mass of the Earth",
-	5.9722e24,
-	BigFloat(5.9722e24),
-	u"kg",
-	0.0006e24,
-	BigFloat(0.0006e24),
-	"IAU2009"
-)
-
-@constant(SolarRadius,
-	R☉,
-	"radius of the Sun at the Equator",
-	6.95660e11,
-	BigFloat(6.95660e11),
-	u"m",
-	1.4e5,
-	BigFloat(140000),
+# ----------------------------------------------------------------------------------------------- #
+#
+# Mass parameters GM are known far more precisely than G itself.
+# The IAU 2015 Resolution B3 nominal values are exact by definition.
+@constant(NominalSolarMassParameter,
+	GM☉,
+	"nominal solar mass parameter",
+	1.3271244e20,
+	big"1.3271244e20",
+	u"m ^ 3 / s ^ 2",
+	0.,
+	BigFloat(0),
 	"IAU2015"
 )
 
-# uncertainty is the difference between equatorial and polar radii
+@constant(NominalEarthMassParameter,
+	GM🜨,
+	"nominal terrestrial mass parameter",
+	3.986004e14,
+	big"3.986004e14",
+	u"m ^ 3 / s ^ 2",
+	0.,
+	BigFloat(0),
+	"IAU2015"
+)
+
+# Masses follow from M = (GM) / G, so their uncertainty is that of G.
+# Rounding the high-precision measurements makes uncertainties agree exactly across precisions.
+@derived_constant(SolarMass,
+	M☉,
+	"mass of the Sun [GM☉ / G]",
+	convert(Float64, ustrip(u"kg", big(GM☉) / big(G))),
+	convert(BigFloat, ustrip(u"kg", big(GM☉) / big(G))),
+	u"kg",
+	convert(Measurement{Float64}, ustrip(u"kg", measurement(BigFloat, SolarMass))) * u"kg",
+	uconvert(u"kg", measurement(BigFloat, GM☉) / measurement(BigFloat, G)),
+	"definition"
+)
+
+@derived_constant(EarthMass,
+	M🜨,
+	"mass of the Earth [GM🜨 / G]",
+	convert(Float64, ustrip(u"kg", big(GM🜨) / big(G))),
+	convert(BigFloat, ustrip(u"kg", big(GM🜨) / big(G))),
+	u"kg",
+	convert(Measurement{Float64}, ustrip(u"kg", measurement(BigFloat, EarthMass))) * u"kg",
+	uconvert(u"kg", measurement(BigFloat, GM🜨) / measurement(BigFloat, G)),
+	"definition"
+)
+
+
+# ----------------------------------------------------------------------------------------------- #
+#
+# IAU 2015 Resolution B3 nominal radii (exact by definition).
+@constant(SolarRadius,
+	R☉,
+	"nominal solar radius",
+	6.957e8,
+	big"6.957e8",
+	u"m",
+	0.,
+	BigFloat(0),
+	"IAU2015"
+)
+
 @constant(EarthRadius,
 	R🜨,
-	"radius of the Earth at the Equator",
+	"nominal equatorial radius of the Earth",
 	6.3781e6,
-	BigFloat(6.3781e6),
+	big"6.3781e6",
 	u"m",
-	21300.,
-	BigFloat(21300),
+	0.,
+	BigFloat(0),
 	"IAU2015"
 )
 
 
 # ----------------------------------------------------------------------------------------------- #
-# 
-# uncertainties are available (marked here as 0)
-@constant(EnergyDensityCMB,
-	u_CMB,
-	"energy density of the Cosmic Microwave Background",
-	4.19e-14,
-	BigFloat(4.19e-14),
-	u"J / m ^ 3",
-	0.0,
-	BigFloat(0.),
+#
+@constant(TemperatureCMB,
+	T_CMB,
+	"temperature of the Cosmic Microwave Background today",
+	2.7255,
+	big"2.7255",
+	u"K",
+	0.0006,
+	big"0.0006",
 	"PDG2022"
 )
+
+# blackbody energy density u = a T⁴, with radiation constant a = 4σ / c
+@derived_constant(EnergyDensityCMB,
+	u_CMB,
+	"energy density of the Cosmic Microwave Background today [a T_CMB⁴]",
+	convert(Float64, ustrip(u"J / m ^ 3", 4 * big(StefanBoltzmannConstant) / big(c_0) * big(T_CMB) ^ 4)),
+	convert(BigFloat, ustrip(u"J / m ^ 3", 4 * big(StefanBoltzmannConstant) / big(c_0) * big(T_CMB) ^ 4)),
+	u"J / m ^ 3",
+	convert(Measurement{Float64}, ustrip(u"J / m ^ 3", measurement(BigFloat, EnergyDensityCMB))) * u"J / m ^ 3",
+	uconvert(u"J / m ^ 3", 4 * measurement(BigFloat, StefanBoltzmannConstant) / measurement(BigFloat, c_0) * measurement(BigFloat, T_CMB) ^ 4),
+	"definition"
+)
+
 
 # ----------------------------------------------------------------------------------------------- #
