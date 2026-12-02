@@ -16,11 +16,11 @@ Cosmonstants.jl builds on top of PhysicalConstants.jl to deliver extra constants
 julia> using Cosmonstants
 
 julia> Cosmonstants.SolarMass
-mass of the Sun (M☉)
-Value                         = 1.98847e30 kg
-Standard uncertainty          = 7.0e25 kg
-Relative standard uncertainty = 3.5e-5
-Reference                     = IAU1976
+mass of the Sun [GM☉ / G] (M☉)
+Value                         = 1.9884098706980507e30 kg
+Standard uncertainty          = 4.468805426856863e25 kg
+Relative standard uncertainty = 2.2e-5
+Reference                     = definition
 ```
 
 ```julia
