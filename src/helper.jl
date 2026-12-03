@@ -12,12 +12,12 @@ export
 A macro that captures the output of evaluating an expression `ex` and returns a tuple containing the result of the evaluation and a string representation of the output.
 
 # Input
-. `ex`: the expression to be evaluated  (e.g., a constant or a mathematical expression).
+- `ex`: the expression to be evaluated  (e.g., a constant or a mathematical expression).
 
 # Output
-A tuple `(val, output_string)` where:\\
-. `val` is the result of evaluating the expression `ex` \\
-. `output_string` is a string containing the expression, its result, and its textual representation \\
+A tuple `(val, output_string)` where:
+- `val` is the result of evaluating the expression `ex`
+- `output_string` is a string containing the expression, its result, and its textual representation
 """
 macro captureShowOutput(ex)
 	return quote

@@ -1,5 +1,3 @@
-# ----------------------------------------------------------------------------------------------- #
-#
 export 
 	fullReference
 
@@ -7,6 +5,12 @@ export
 
 # ----------------------------------------------------------------------------------------------- #
 #
+const _refCODATA2018 = 
+	"+ CODATA2018 \n" * 
+	"  \"CODATA recommended values of the fundamental physical constants: 2018\" \n " *
+	"  E. Tiesinga, P. J. Mohr, D. B. Newell, B. N. Taylor \n" *
+	"  Reviews of Modern Physics 93 (2021) 025010 \n " *
+	"  http://doi.org/10.1103/RevModPhys.93.025010 \n "
 
 const _refCODATA2022 = 
 	"+ CODATA2022 \n" * 
@@ -14,13 +18,6 @@ const _refCODATA2022 =
 	"  P. J. Mohr, D. B. Newell, B. N. Taylor, E. Tiesinga \n" *
 	"  Reviews of Modern Physics 97 (2025) 025002 \n " *
 	"  http://doi.org/10.1103/RevModPhys.97.025002 \n "
-
-const _refCODATA2018 = 
-	"+ CODATA2018 \n" * 
-	"  \"CODATA recommended values of the fundamental physical constants: 2018\" \n " *
-	"  E. Tiesinga, P. J. Mohr, D. B. Newell, B. N. Taylor \n" *
-	"  Reviews of Modern Physics 93 (2021) 025010 \n " *
-	"  http://doi.org/10.1103/RevModPhys.93.025010 \n "
 
 const _refPDG2022 = 
 	"+ PDG2022 \n" * 
@@ -69,8 +66,20 @@ const _refATLAS2024 =
 	"  https://doi.org/10.48550/arXiv.2309.12986"
 
 
-# ----------------------------------------------------------------------------------------------- #
-# 
+
+
+@doc """
+Generic reference for a PDG edition without an explicit entry in `referencesDict`.
+Particle masses follow the PDG edition shipped by `Corpuscles.jl`, which can change with its minor releases.
+"""
+_refPDGGeneric(year::AbstractString) =
+	"+ PDG$(year) \n" *
+	"  \"Review of Particle Physics\" ($(year) edition) \n" *
+	"  Particle Data Group \n" *
+	"  https://pdg.lbl.gov \n "
+
+
+
 @doc """
 The dictionary of references.
 """
@@ -90,13 +99,16 @@ const referencesDict = Dict(
 
 
 # ----------------------------------------------------------------------------------------------- #
-# 
+#
 @doc """
 Get the full reference for a given source of information.
 """
-@inline function fullReference(ref::AbstractString)
+function fullReference(ref::AbstractString)
 	normalized = replace(strip(ref), " " => "")
-	return get(referencesDict, normalized, "unknown reference")
+	haskey(referencesDict, normalized) && return referencesDict[normalized]
+	m = match(r"^PDG(\d{4})$", normalized)
+	isnothing(m) || return _refPDGGeneric(m.captures[1])
+	return "unknown reference"
 end
 
 

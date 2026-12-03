@@ -48,6 +48,8 @@ end
 
 
 
+# Constants whose Float64 value is computed are defined as `@eval @derived_constant(..., $(value), ...)`.
+# PhysicalConstants.jl inlines that argument into `Base.float`, so an unevaluated expression would be # recomputed (in BigFloat) on every arithmetic operation; splicing it in makes it a literal.
 include("constants/extended.jl")
 include("constants/hep.jl")
 include("constants/astro.jl")

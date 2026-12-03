@@ -1,7 +1,12 @@
 # Change Log
 
 
-## 1.4.0 - 2026-12-02
+## 1.4.1 - 2026-12-02
+- Arithmetic with derived constants (Planck units, `ħc`, `G_F`, `M☉`, `u_CMB`, …) no longer recomputes their value in BigFloat on every operation; it is now allocation-free.
+- `fullReference` resolves any PDG edition (`"PDG<year>"`), so particle masses keep a valid reference when Corpuscles.jl moves to a new PDG release.
+- Add compat entries for `julia` (1.10) and `Test`; docs environment requires Julia 1.11 (it uses `[sources]`).
+
+## 1.4.0 - 2026-12-01
 - Fix `FermiCouplingConstant`: it is now G_F = G_F/(ħc)³ × (ħc)³ in J m³ (was multiplied by ħc only, with wrong units).
 - Fix uncertainty of `ReducedFermiCouplingConstant` (was 1.6× too large); value now converted exactly from CODATA 2022.
 - Fix `SolarRadius` (was 1000× too large); now the IAU 2015 nominal value 6.957e8 m.

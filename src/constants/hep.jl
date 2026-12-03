@@ -1,5 +1,3 @@
-# ----------------------------------------------------------------------------------------------- #
-#
 export
 	ElectromagneticFineStructureConstant,
 	MassQuarkDown,
@@ -61,12 +59,10 @@ const MassNeutron = NeutronMass
 
 # ----------------------------------------------------------------------------------------------- #
 # 
-# Round the high-precision measurements so uncertainties agree exactly across precisions.
-# Converting the full measurement preserves correlations with the underlying constants.
-@derived_constant(PlanckMass,
+@eval @derived_constant(PlanckMass,
 	m_Pl,
 	"Planck mass",
-	convert(Float64, ustrip(sqrt(big(ħc) / big(G)))),
+	$(convert(Float64, ustrip(sqrt(big(ħc) / big(G))))),
 	convert(BigFloat, ustrip(sqrt(big(ħc) / big(G)))),
 	u"kg",
 	convert(Measurement{Float64}, ustrip(measurement(BigFloat, PlanckMass))) * u"kg",
@@ -74,10 +70,10 @@ const MassNeutron = NeutronMass
 	"definition"
 )
 
-@derived_constant(PlanckEnergy,
+@eval @derived_constant(PlanckEnergy,
 	E_Pl,
 	"Planck energy",
-	convert(Float64, ustrip(sqrt(big(ħ) * big(c_0) ^ 5 / big(G)))),
+	$(convert(Float64, ustrip(sqrt(big(ħ) * big(c_0) ^ 5 / big(G))))),
 	convert(BigFloat, ustrip(sqrt(big(ħ) * big(c_0) ^ 5 / big(G)))),
 	u"J",
 	convert(Measurement{Float64}, ustrip(measurement(BigFloat, PlanckEnergy))) * u"J",
@@ -85,10 +81,10 @@ const MassNeutron = NeutronMass
 	"definition"
 )
 
-@derived_constant(PlanckLength,
+@eval @derived_constant(PlanckLength,
 	ℓ_Pl,
 	"Planck length",
-	convert(Float64, ustrip( sqrt(big(ħ) * big(G) / big(c_0) ^ 3))),
+	$(convert(Float64, ustrip( sqrt(big(ħ) * big(G) / big(c_0) ^ 3)))),
 	convert(BigFloat, ustrip( sqrt(big(ħ) * big(G) / big(c_0) ^ 3))),
 	u"m",
 	convert(Measurement{Float64}, ustrip(measurement(BigFloat, PlanckLength))) * u"m",
@@ -96,11 +92,10 @@ const MassNeutron = NeutronMass
 	"definition"
 )
 
-@derived_constant(PlanckTime,
+@eval @derived_constant(PlanckTime,
 	t_Pl,
 	"Planck time",
-	convert(Float64,
-	ustrip(sqrt(big(ħ) * big(G) / big(c_0) ^ 5))),
+	$(convert(Float64, ustrip(sqrt(big(ħ) * big(G) / big(c_0) ^ 5)))),
 	convert(BigFloat, ustrip( sqrt( big(ħ) * big(G) / big(c_0) ^ 5))),
 	u"s",
 	convert(Measurement{Float64}, ustrip(measurement(BigFloat, PlanckTime))) * u"s",
@@ -112,21 +107,21 @@ const MassNeutron = NeutronMass
 # ----------------------------------------------------------------------------------------------- #
 # 
 # CODATA quotes G_F / (ħc)³ = 1.1663787(6) × 10⁻⁵ GeV⁻²; converted here to J⁻² (1 GeV = 1.602176634 × 10⁻¹⁰ J, exact).
-@constant(ReducedFermiCouplingConstant,
+@eval @constant(ReducedFermiCouplingConstant,
 	G_F0,
 	"reduced Fermi coupling constant [G_F / ħ³c³]",
-	convert(Float64, big"1.1663787e-5" / big"1.602176634e-10" ^ 2),
+	$(convert(Float64, big"1.1663787e-5" / big"1.602176634e-10" ^ 2)),
 	big"1.1663787e-5" / big"1.602176634e-10" ^ 2,
 	u"J ^ (-2)",
-	convert(Float64, big"0.0000006e-5" / big"1.602176634e-10" ^ 2),
+	$(convert(Float64, big"0.0000006e-5" / big"1.602176634e-10" ^ 2)),
 	big"0.0000006e-5" / big"1.602176634e-10" ^ 2,
 	"CODATA2022"
 )
 
-@derived_constant(FermiCouplingConstant,
+@eval @derived_constant(FermiCouplingConstant,
 	G_F,
 	"Fermi coupling constant",
-	convert(Float64, ustrip(big(G_F0) * big(ħc) ^ 3)),
+	$(convert(Float64, ustrip(big(G_F0) * big(ħc) ^ 3))),
 	convert(BigFloat, ustrip(big(G_F0) * big(ħc) ^ 3)),
 	u"J * m ^ 3",
 	convert(Measurement{Float64}, ustrip(u"J * m ^ 3", measurement(BigFloat, FermiCouplingConstant))) * u"J * m ^ 3",
@@ -147,10 +142,10 @@ const MassNeutron = NeutronMass
 	"CODATA2022"
 )
 
-@derived_constant(WeinbergAngle,
+@eval @derived_constant(WeinbergAngle,
 	θ_W,
 	"Weinberg angle [on-shell scheme]",
-	convert(Float64, ustrip(asin(sqrt(big(sinθW²))))),
+	$(convert(Float64, ustrip(asin(sqrt(big(sinθW²)))))),
 	convert(BigFloat, ustrip(asin(sqrt(big(sinθW²))))),
 	Unitful.NoUnits,
 	asin(sqrt(measurement(Float64(value(big(sinθW²))), Float64(uncertainty(big(sinθW²)))))),
@@ -173,10 +168,10 @@ const MassNeutron = NeutronMass
 )
 
 # defined with the proton mass, α_G = G m_p² / (ħc); its uncertainty is dominated by G
-@derived_constant(GravitationalFineStructureConstant,
+@eval @derived_constant(GravitationalFineStructureConstant,
 	α_G,
 	"gravitational interaction fine-structure constant [G m_p² / ħc]",
-	convert(Float64, ustrip(NoUnits, big(G) * big(ProtonMass) ^ 2 / big(ħc))),
+	$(convert(Float64, ustrip(NoUnits, big(G) * big(ProtonMass) ^ 2 / big(ħc)))),
 	convert(BigFloat, ustrip(NoUnits, big(G) * big(ProtonMass) ^ 2 / big(ħc))),
 	Unitful.NoUnits,
 	convert(Measurement{Float64}, uconvert(NoUnits, measurement(BigFloat, GravitationalFineStructureConstant))),

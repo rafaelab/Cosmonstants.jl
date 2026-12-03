@@ -57,6 +57,24 @@
 		@test fullReference(Cosmonstants.pdgReferenceKey()) != "unknown reference"
 		@test occursin("iau.org", fullReference("IAU1976"))
 		@test occursin("ptac097", fullReference("PDG2022"))
+		@test occursin("2031 edition", fullReference("PDG2031"))
+		@test fullReference("PDG20311") == "unknown reference"
+	end
+
+	# PhysicalConstants.jl inlines the Float64 value into `Base.float`; a computed value would be
+	# re-evaluated in BigFloat on every operation. Upstream CODATA constants (e.g. ħ) are excluded.
+	@testset "arithmetic does not allocate" begin
+		function allocations(constant)
+			f = x -> x * constant
+			f(1.0)
+			return @allocated f(1.0)
+		end
+		definedHere(constant) = which(Cosmonstants.PhysicalConstants.reference, Tuple{typeof(constant)}).module === Cosmonstants.Constants
+		for name ∈ unique(getListOfConstants())
+			constant = getfield(Cosmonstants, name)
+			definedHere(constant) || continue
+			@test allocations(constant) == 0
+		end
 	end
 
 end

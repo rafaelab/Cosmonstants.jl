@@ -1,10 +1,5 @@
 # ----------------------------------------------------------------------------------------------- #
 #
-# The definitions below are defined as *units* in UnitfulAstro.jl, but are also defined as constants here for convenience.
-
-
-# ----------------------------------------------------------------------------------------------- #
-#
 # Mass parameters GM are known far more precisely than G itself.
 # The IAU 2015 Resolution B3 nominal values are exact by definition.
 @constant(NominalSolarMassParameter,
@@ -31,10 +26,10 @@
 
 # Masses follow from M = (GM) / G, so their uncertainty is that of G.
 # Rounding the high-precision measurements makes uncertainties agree exactly across precisions.
-@derived_constant(SolarMass,
+@eval @derived_constant(SolarMass,
 	M☉,
 	"mass of the Sun [GM☉ / G]",
-	convert(Float64, ustrip(u"kg", big(GM☉) / big(G))),
+	$(convert(Float64, ustrip(u"kg", big(GM☉) / big(G)))),
 	convert(BigFloat, ustrip(u"kg", big(GM☉) / big(G))),
 	u"kg",
 	convert(Measurement{Float64}, ustrip(u"kg", measurement(BigFloat, SolarMass))) * u"kg",
@@ -42,10 +37,10 @@
 	"definition"
 )
 
-@derived_constant(EarthMass,
+@eval @derived_constant(EarthMass,
 	M🜨,
 	"mass of the Earth [GM🜨 / G]",
-	convert(Float64, ustrip(u"kg", big(GM🜨) / big(G))),
+	$(convert(Float64, ustrip(u"kg", big(GM🜨) / big(G)))),
 	convert(BigFloat, ustrip(u"kg", big(GM🜨) / big(G))),
 	u"kg",
 	convert(Measurement{Float64}, ustrip(u"kg", measurement(BigFloat, EarthMass))) * u"kg",
@@ -94,10 +89,10 @@
 )
 
 # blackbody energy density u = a T⁴, with radiation constant a = 4σ / c
-@derived_constant(EnergyDensityCMB,
+@eval @derived_constant(EnergyDensityCMB,
 	u_CMB,
 	"energy density of the Cosmic Microwave Background today [a T_CMB⁴]",
-	convert(Float64, ustrip(u"J / m ^ 3", 4 * big(StefanBoltzmannConstant) / big(c_0) * big(T_CMB) ^ 4)),
+	$(convert(Float64, ustrip(u"J / m ^ 3", 4 * big(StefanBoltzmannConstant) / big(c_0) * big(T_CMB) ^ 4))),
 	convert(BigFloat, ustrip(u"J / m ^ 3", 4 * big(StefanBoltzmannConstant) / big(c_0) * big(T_CMB) ^ 4)),
 	u"J / m ^ 3",
 	convert(Measurement{Float64}, ustrip(u"J / m ^ 3", measurement(BigFloat, EnergyDensityCMB))) * u"J / m ^ 3",

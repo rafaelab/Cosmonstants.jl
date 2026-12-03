@@ -4,10 +4,10 @@
 Helper function (unexported) to get the mass value of a particle in kg.
 
 # Input
-. `p`:: `ParticleType` object for `Corpuscles.jl` \\
+- `p` [`ParticleType`]: object for `Corpuscles.jl` 
 
 # Output
-. Particle mass (without explicit units) in kg.\\
+- Particle mass (without explicit units) in kg.
 """
 getCorpusclesParticleMassValue(p) = ustrip((p.mass.value |> u"J / c^2") / SpeedOfLightInVacuum ^ 2)
 
@@ -20,10 +20,10 @@ If lower and upper uncertainties are different, return the largest one of the tw
 This is done to be fully consistent with `PhysicalConstants.jl`, which uses the package `Measurements.jl`, which does not accept asymmetric uncertainties.
 
 # Input
-. `p`:: `ParticleType` object for `Corpuscles.jl` \\
+- `p` [`ParticleType`]: object for `Corpuscles.jl` 
 
 # Output
-. Particle mass uncertainty (without explicit units) in kg.\\
+- Particle mass uncertainty (without explicit units) in kg.
 """
 function getCorpusclesParticleMassUncertainty(p)
 	if p.mass.lower_limit == p.mass.upper_limit
@@ -39,9 +39,12 @@ end
 # ----------------------------------------------------------------------------------------------- #
 #
 @doc """
+	pdgReferenceKey() -> String
+
 Helper function (unexported) returning the reference key (e.g. `"PDG2025"`) of the PDG edition loaded by `Corpuscles.jl`.
+`Corpuscles.jl` has no public API for this, so it reads the internal `_default_year`, falling back to `"PDG"` if that disappears.
 """
-pdgReferenceKey() = "PDG" * string(Corpuscles._default_year)
+pdgReferenceKey() = isdefined(Corpuscles, :_default_year) ? "PDG" * string(Corpuscles._default_year) : "PDG"
 
 
 # ----------------------------------------------------------------------------------------------- #
@@ -50,10 +53,10 @@ pdgReferenceKey() = "PDG" * string(Corpuscles._default_year)
 Macro to conveniently create objects like in `PhysicalConstants.jl` from particle masses contained in `Corpuscles.jl`.
 
 # Input
-. `particle`: a Corpuscles's `Particle`-type object
-. `name`: explicit name of the variable of the corresponding constant
-. `symbol`: short alias for the corresponding quantity (must be explicitly imported)
-. `info`: string containing the details of the quantity.
+- `particle`: a Corpuscles's `Particle`-type object
+- `name`: explicit name of the variable of the corresponding constant
+- `symbol`: short alias for the corresponding quantity (must be explicitly imported)
+- `info`: string containing the details of the quantity.
 
 The reference is the PDG edition used by `Corpuscles.jl` (see `pdgReferenceKey`).
 """

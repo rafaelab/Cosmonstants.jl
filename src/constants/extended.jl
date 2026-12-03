@@ -1,5 +1,3 @@
-# ----------------------------------------------------------------------------------------------- #
-#
 export 
 	DiracConstant
 
@@ -13,10 +11,10 @@ const DiracConstant = ReducedPlanckConstant
 
 # ----------------------------------------------------------------------------------------------- #
 # 
-@derived_constant(DiracConstantTimesSpeedOfLight,
+@eval @derived_constant(DiracConstantTimesSpeedOfLight,
 	ħc, 
 	"Dirac constant times speed of light",
-	convert(Float64, ustrip(big(ħ) * big(c_0))),
+	$(convert(Float64, ustrip(big(ħ) * big(c_0)))),
 	ustrip(big(ħ) * big(c_0)), 
 	u"J * m",
 	measurement(ħ) * measurement(c_0),
