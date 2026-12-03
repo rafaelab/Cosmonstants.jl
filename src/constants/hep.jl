@@ -140,8 +140,7 @@ const MassNeutron = NeutronMass
 	"definition"
 )
 
-# Taken directly from CODATA rather than derived as α ħ / m_e c: CODATA determines m_e from α,
-# so the two are strongly correlated, which PhysicalConstants.jl does not track.
+# Taken directly from CODATA rather than derived as α ħ / m_e c: CODATA determines m_e from α, so the two are strongly correlated, which PhysicalConstants.jl does not track.
 # Deriving it would underestimate the uncertainty (r_e ∝ α³ / R_∞).
 @constant(ClassicalElectronRadius,
 	r_e,
