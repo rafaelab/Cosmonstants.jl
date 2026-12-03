@@ -1,6 +1,10 @@
 # Change Log
 
 
+## Unreleased
+- Add `PlanckTemperature` (T_Pl), `SchwingerMagneticField` (B_S), `SchwingerElectricField` (E_S), `ComptonWavelength` (λ_C), derived from existing constants.
+- Add `ClassicalElectronRadius` (r_e, CODATA 2022), `NeutronLifeTime` (τ_n, PDG 2024) and `EddingtonLuminosity` (L_Edd, for one solar mass, from GM☉).
+
 ## 1.4.1 - 2026-12-02
 - Arithmetic with derived constants (Planck units, `ħc`, `G_F`, `M☉`, `u_CMB`, …) no longer recomputes their value in BigFloat on every operation; it is now allocation-free.
 - `fullReference` resolves any PDG edition (`"PDG<year>"`), so particle masses keep a valid reference when Corpuscles.jl moves to a new PDG release.

@@ -44,6 +44,30 @@
 		@test relUnc(EnergyDensityCMB) ≈ 4 * 0.0006 / 2.7255 rtol = 1e-6
 	end
 
+	@testset "new derived constants" begin
+		@test ustrip(u"K", float(PlanckTemperature)) ≈ 1.416784e32 rtol = 1e-5
+		@test relUnc(PlanckTemperature) ≈ relG / 2 rtol = 1e-3
+
+		@test ustrip(u"T", float(SchwingerMagneticField)) ≈ 4.414005e9 rtol = 1e-6
+		@test ustrip(u"V/m", float(SchwingerElectricField)) ≈ 1.323285e18 rtol = 1e-6
+		@test float(SchwingerElectricField) ≈ float(SchwingerMagneticField * SpeedOfLightInVacuum) rtol = 1e-14
+
+		# CODATA 2022 recommended values
+		re = ustrip(u"m", measurement(ClassicalElectronRadius))
+		@test value(re) ≈ 2.8179403205e-15 rtol = 1e-10
+		@test uncertainty(re) ≈ 0.0000000013e-15 rtol = 0.05
+		λC = ustrip(u"m", measurement(ComptonWavelength))
+		@test value(λC) ≈ 2.42631023538e-12 rtol = 1e-11
+		@test uncertainty(λC) ≈ 0.00000000076e-12 rtol = 0.05
+
+		@test float(ClassicalElectronRadius) ≈ float(FineStructureConstant * ReducedPlanckConstant / (ElectronMass * SpeedOfLightInVacuum)) rtol = 1e-9
+
+		@test ustrip(u"W", float(EddingtonLuminosity)) ≈ 1.25707e31 rtol = 1e-5
+		@test relUnc(EddingtonLuminosity) < 1e-8
+
+		@test float(NeutronLifeTime) == 878.4u"s"
+	end
+
 	@testset "consistency between precisions" begin
 		for constant ∈ (SolarMass, EarthMass, EnergyDensityCMB)
 			m64 = ustrip(measurement(constant))

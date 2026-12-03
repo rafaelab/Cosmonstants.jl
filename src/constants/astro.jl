@@ -48,6 +48,19 @@
 	"definition"
 )
 
+# Eddington luminosity of fully ionised hydrogen, L = 4π G M m_p c / σ_T, for M = M☉.
+# Using GM☉ directly avoids the large uncertainty of G; scale linearly with mass.
+@eval @derived_constant(EddingtonLuminosity,
+	L_Edd,
+	"Eddington luminosity for one solar mass [4π GM☉ m_p c / σ_T]",
+	$(convert(Float64, ustrip(u"W", 4 * big(π) * big(GM☉) * big(ProtonMass) * big(c_0) / big(ThomsonCrossSection)))),
+	convert(BigFloat, ustrip(u"W", 4 * big(π) * big(GM☉) * big(ProtonMass) * big(c_0) / big(ThomsonCrossSection))),
+	u"W",
+	convert(Measurement{Float64}, ustrip(u"W", measurement(BigFloat, EddingtonLuminosity))) * u"W",
+	uconvert(u"W", 4 * big(π) * measurement(BigFloat, GM☉) * measurement(BigFloat, ProtonMass) * measurement(BigFloat, c_0) / measurement(BigFloat, ThomsonCrossSection)),
+	"definition"
+)
+
 
 # ----------------------------------------------------------------------------------------------- #
 #

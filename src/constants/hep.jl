@@ -103,6 +103,83 @@ const MassNeutron = NeutronMass
 	"definition"
 )
 
+@eval @derived_constant(PlanckTemperature,
+	T_Pl,
+	"Planck temperature [m_Pl c² / k_B]",
+	$(convert(Float64, ustrip(u"K", big(m_Pl) * big(c_0) ^ 2 / big(k_B)))),
+	value(ustrip(u"K", measurement(BigFloat, PlanckTemperature))),  # bitwise equal to the measurement, as PhysicalConstants requires
+	u"K",
+	convert(Measurement{Float64}, ustrip(u"K", measurement(BigFloat, PlanckTemperature))) * u"K",
+	uconvert(u"K", measurement(BigFloat, m_Pl) * measurement(BigFloat, c_0) ^ 2 / measurement(BigFloat, k_B)),
+	"definition"
+)
+
+
+# ----------------------------------------------------------------------------------------------- #
+#
+# Electron-related scales of QED.
+@eval @derived_constant(SchwingerMagneticField,
+	B_S,
+	"Schwinger critical magnetic field [m_e² c² / e ħ]",
+	$(convert(Float64, ustrip(u"T", big(ElectronMass) ^ 2 * big(c_0) ^ 2 / (big(ElementaryCharge) * big(ħ))))),
+	convert(BigFloat, ustrip(u"T", big(ElectronMass) ^ 2 * big(c_0) ^ 2 / (big(ElementaryCharge) * big(ħ)))),
+	u"T",
+	convert(Measurement{Float64}, ustrip(u"T", measurement(BigFloat, SchwingerMagneticField))) * u"T",
+	uconvert(u"T", measurement(BigFloat, ElectronMass) ^ 2 * measurement(BigFloat, c_0) ^ 2 / (measurement(BigFloat, ElementaryCharge) * measurement(BigFloat, ħ))),
+	"definition"
+)
+
+@eval @derived_constant(SchwingerElectricField,
+	E_S,
+	"Schwinger critical electric field [m_e² c³ / e ħ]",
+	$(convert(Float64, ustrip(u"V / m", big(ElectronMass) ^ 2 * big(c_0) ^ 3 / (big(ElementaryCharge) * big(ħ))))),
+	convert(BigFloat, ustrip(u"V / m", big(ElectronMass) ^ 2 * big(c_0) ^ 3 / (big(ElementaryCharge) * big(ħ)))),
+	u"V / m",
+	convert(Measurement{Float64}, ustrip(u"V / m", measurement(BigFloat, SchwingerElectricField))) * u"V / m",
+	uconvert(u"V / m", measurement(BigFloat, ElectronMass) ^ 2 * measurement(BigFloat, c_0) ^ 3 / (measurement(BigFloat, ElementaryCharge) * measurement(BigFloat, ħ))),
+	"definition"
+)
+
+# Taken directly from CODATA rather than derived as α ħ / m_e c: CODATA determines m_e from α,
+# so the two are strongly correlated, which PhysicalConstants.jl does not track.
+# Deriving it would underestimate the uncertainty (r_e ∝ α³ / R_∞).
+@constant(ClassicalElectronRadius,
+	r_e,
+	"classical electron radius",
+	2.8179403205e-15,
+	big"2.8179403205e-15",
+	u"m",
+	0.0000000013e-15,
+	big"0.0000000013e-15",
+	"CODATA2022"
+)
+
+@eval @derived_constant(ComptonWavelength,
+	λ_C,
+	"Compton wavelength of the electron [h / m_e c]",
+	$(convert(Float64, ustrip(u"m", big(h) / (big(ElectronMass) * big(c_0))))),
+	convert(BigFloat, ustrip(u"m", big(h) / (big(ElectronMass) * big(c_0)))),
+	u"m",
+	convert(Measurement{Float64}, ustrip(u"m", measurement(BigFloat, ComptonWavelength))) * u"m",
+	uconvert(u"m", measurement(BigFloat, h) / (measurement(BigFloat, ElectronMass) * measurement(BigFloat, c_0))),
+	"definition"
+)
+
+
+# ----------------------------------------------------------------------------------------------- #
+#
+# Bottle and beam measurements disagree; this is the PDG average, which is dominated by bottle experiments.
+@constant(NeutronLifeTime,
+	τ_n,
+	"mean lifetime of the free neutron",
+	878.4,
+	big"878.4",
+	u"s",
+	0.5,
+	big"0.5",
+	"PDG2024"
+)
+
 
 # ----------------------------------------------------------------------------------------------- #
 # 
