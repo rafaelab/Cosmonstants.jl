@@ -7,6 +7,7 @@ using Reexport
 @reexport using Measurements
 @reexport using Unitful
 @reexport using UnitfulAstro
+@reexport using UnitToggler
 
 
 import PhysicalConstants: 
@@ -17,6 +18,9 @@ import PhysicalConstants:
 import Unitful: 
 	AbstractQuantity,
 	Units
+import UnitToggler: 
+	getUnitSystemModule
+
 
 
 
@@ -25,7 +29,7 @@ include("helper.jl")
 include("corpuscles.jl")
 include("references.jl")
 include("constants.jl")
-include("toggler.jl")
+include("unitSystems.jl")
 
 
 # reexport Constants sub-module for convenience

@@ -9,12 +9,12 @@ Cosmonstants.jl extends PhysicalConstants.jl with additional constants and helpe
 ## Highlights
 
 - Re-export CODATA2022, astrophysics, and high-energy-physics constants through `Cosmonstants.Constants`, including a growing list of masses derived from Corpuscles.jl particle data.
-- Provide two helper modules, `Cosmonstants.Unitfull` and `Cosmonstants.Unitless`, and a dispatcher (`getUnitSystem`) so that you can easily write methods that accept either detailed measurements or plain numbers.
+- Provide two helper modules, `Cosmonstants.Unitfull` and `Cosmonstants.Unitless`, hooked into [UnitToggler.jl](https://github.com/rafaelab/UnitToggler.jl) (re-exported), so that you can easily write methods that accept either detailed measurements or plain numbers.
 - Offer lightweight helpers such as `getListOfConstants`, `correspondingSymbol`, and `fullReference` so you can build tables, resolvers, or formatted documentation without reinventing the wheel.
 
 ## Installation
 
-Install from the standard registry with Julia 1.9 or newer:
+Install from the standard registry with Julia 1.11 or newer:
 
 ```julia
 julia> import Pkg

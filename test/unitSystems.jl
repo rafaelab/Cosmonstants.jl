@@ -1,20 +1,12 @@
-@testset "Test unit toggler" begin
-
-	@testset "getUnitSystem from quantities" begin
-		@test getUnitSystem(Float64) isa UnitlessSystem
-		@test getUnitSystem(Int32) isa UnitlessSystem
-		@test getUnitSystem(typeof(1 * u"m * A"))  isa UnitfullSystem
-		@test getUnitSystem(typeof(u"m / kg")) isa UnitfullSystem
-		@test getUnitSystem(u"s") isa UnitfullSystem
-		@test getUnitSystem([1. 2.; 3 4]) isa UnitlessSystem
-	end
-
+@testset "Test unit systems" begin
 
 	@testset "unit system dispatch" begin
 		@test getUnitSystemModule(UnitlessSystem()) == Unitless
 		@test getUnitSystemModule(UnitfullSystem()) == Unitfull
 		@test getUnitSystemModule(UnitlessSystem) == Unitless
 		@test getUnitSystemModule(UnitfullSystem) == Unitfull
+		@test getUnitSystemModule(getUnitSystem(1.)) == Unitless
+		@test getUnitSystemModule(getUnitSystem(1. * u"m")) == Unitfull
 	end
 
 	@testset "test equivalence between property access and direct module access" begin
@@ -27,6 +19,11 @@
 		@test uf.c == Unitfull.c
 		@test uf.h == Unitfull.h
 		@test uf.G == Unitfull.G
+	end
+
+	@testset "unitless values are the stripped S.I. unitfull values" begin
+		@test Unitless.c_0 == ustrip(Unitfull.c_0)
+		@test Unitless.M☉ == ustrip(Unitfull.M☉)
 	end
 
 end

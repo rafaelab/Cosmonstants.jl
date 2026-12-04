@@ -8,7 +8,7 @@ Cosmonstants.jl builds on top of PhysicalConstants.jl to deliver extra constants
 - `Cosmonstants.Constants` exports CODATA2022 data as well as the extended sets defined in `constants/extended.jl`, `constants/hep.jl`, and `constants/astro.jl` so everything stays in sync with the registrar helpers used by the package.
 - The `@createConstantsForMasses` macro turns Corpuscles.jl particle masses into the same `@constant` entries used by PhysicalConstants; this is why `MassMuon`, `MassTau`, and the quark masses live in the same table as `SolarMass` and `PlanckConstant`.
 - `Cosmonstants.Unitfull` re-exports those constants under short aliases such as `c_0`, `ħ`, or `M☉`, while `Cosmonstants.Unitless` strips the units so you can work with raw SI numbers.
-- `getUnitSystem` + `getUnitSystemModule` dispatch on `Real` versus `AbstractQuantity` so multi-method APIs can react to the caller's preferred system without manual branching.
+- The two modules plug into [UnitToggler.jl](https://github.com/rafaelab/UnitToggler.jl) (re-exported), so `getUnitSystem(x).c_0` picks the unitful or unitless constant depending on `x`; see [Unit systems](@ref).
 
 ## Quick start
 
