@@ -44,7 +44,7 @@ makedocs(;
 	pages = [
 		"Home" => "index.md",
 		"List of constants" => "listOfConstants.md",
-		"Unit toggler" => "unitToggler.md",
+		"Unit systems" => "unitSystems.md",
 	]
 )
 
