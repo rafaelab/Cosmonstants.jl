@@ -1,7 +1,9 @@
 # Change Log
 
 
-## Unreleased
+## 1.5.0 - 2026-12-03
+- The unit toggler (`UnitlessSystem`, `UnitfullSystem`, `getUnitSystem`, `getUnitSystemModule`) now comes from the stand-alone package [UnitToggler.jl](https://github.com/rafaelab/UnitToggler.jl), which is re-exported; Cosmonstants.jl only provides the `Unitfull`/`Unitless` modules and implements `getUnitSystemModule` for them. This also brings `unitifyQuantity` and `@unitToggler`.
+- Requires Julia 1.11 (uses `[sources]` for UnitToggler.jl).
 - Add `PlanckTemperature` (T_Pl), `SchwingerMagneticField` (B_S), `SchwingerElectricField` (E_S), `ComptonWavelength` (λ_C), derived from existing constants.
 - Add `ClassicalElectronRadius` (r_e, CODATA 2022), `NeutronLifeTime` (τ_n, PDG 2024) and `EddingtonLuminosity` (L_Edd, for one solar mass, from GM☉).
 
